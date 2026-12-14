@@ -129,6 +129,9 @@
         <li><b>Public</b>: anyone with the link can open it, through Tailscale Funnel. New public addresses can take up to ten minutes to start working.</li>
       </ul>
       <p>The first time, Tailscale may ask you to turn on HTTPS certificates (and Funnel, for public links) for your tailnet. Tomahawk shows the link; approve it and click <b>Try again</b>. Apps that store their own address, such as WordPress's site URL or Laravel's <code>APP_URL</code>, may send visitors back to the <code>.test</code> name.</p>
+      <h3>Every site under one name</h3>
+      <p>Moving from XAMPP and used to <code>localhost/&lt;folder&gt;</code>? <b>Settings → Sites → Path-mode host names</b> serves every site at <code>https://name/&lt;folder&gt;/</code> under a host name you choose, such as your PC's Tailscale name, with the same rules as each site's <code>.test</code> address. If something else handles HTTPS in front of Tomahawk (for example <code>tailscale serve --bg 80</code>), turn on <b>Behind HTTPS proxy</b>.</p>
+      <div class="note"><span class="label">Warning</span><p>Path mode makes every site in your web root reachable under that one name. The deny rules still apply, but there's no login in front of it, so only use it on networks you trust: your own LAN or tailnet.</p></div>
     </section>
 
     <section class="step" id="extras">
