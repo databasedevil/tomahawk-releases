@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Tomahawk</title>
+<meta name="description" content="Install Tomahawk, set up Nginx, PHP and PostgreSQL, trust HTTPS, and serve your first site at https://folder.test.">
+<meta name="theme-color" content="#f2eee5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Tomahawk home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1b19"/><path d="M9 25 L20 9" stroke="#e9e4d8" stroke-width="2.4" stroke-linecap="round"/><path d="M17 7 C21 6 25 8 26 12 C23 12.5 20.5 12 18.5 10.5 Z" fill="#ff6a3d"/></svg>
+      Tomahawk
+    </a>
+    <nav aria-label="Site">
+      <a href="./#download">Download</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="https://github.com/databasedevil/tomahawk">Source</a>
+      <a href="./#help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap cols">
+  <nav class="toc" aria-label="Steps">
+    <ol>
+      <li><a href="#install"><span>01</span>Install</a></li>
+      <li><a href="#stack"><span>02</span>Set up the stack</a></li>
+      <li><a href="#https"><span>03</span>Trust HTTPS</a></li>
+      <li><a href="#first-site"><span>04</span>Your first site</a></li>
+      <li><a href="#names"><span>05</span>Stop the prompts</a></li>
+      <li><a href="#database"><span>06</span>Connect to a database</a></li>
+      <li><a href="#terminal"><span>07</span>Command line</a></li>
+      <li><a href="#share"><span>08</span>Share a site</a></li>
+      <li><a href="#extras"><span>09</span>Bots and Minecraft</a></li>
+      <li><a href="#layout"><span>10</span>Where things live</a></li>
+      <li><a href="#updates"><span>11</span>Updates and help</a></li>
+    </ol>
+  </nav>
+
+  <div>
+    <p class="kicker">Guide</p>
+    <h1>Getting started</h1>
+    <p class="lead">From the installer to a working site at <span class="mono">https://shop.test</span>. Allow about ten minutes, most of it downloading.</p>
+
+    <section class="step" id="install">
+      <span class="jack">01</span>
+      <h2>Install</h2>
+      <ol class="do">
+        <li><a href="./#download">Download the installer</a> and run it. It installs for your Windows user and doesn't ask for administrator rights.</li>
+        <li>If Windows SmartScreen says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. The installer isn't code-signed yet.</li>
+        <li>Open Tomahawk from the Start menu. Closing its window keeps it running in the system tray; quit from the tray icon.</li>
+      </ol>
+    </section>
+
+    <section class="step" id="stack">
+      <span class="jack">02</span>
+      <h2>Set up the stack</h2>
+      <p>On the Dashboard, click <b>Install recommended stack</b>. Tomahawk downloads Nginx, PHP, PostgreSQL, Node.js and Composer from their official sites and puts them in <code>C:\Tomahawk\bin</code>. Then click <b>Start all</b>.</p>
+      <p>Want MariaDB, MySQL, another PHP version, Adminer or phpMyAdmin? Add them from <b>Components</b>. Several PHP versions can be installed side by side.</p>
+    </section>
+
+    <section class="step" id="https">
+      <span class="jack">03</span>
+      <h2>Trust HTTPS</h2>
+      <p>Tomahawk signs a certificate for each site with a certificate authority it creates on your PC. Click <b>Trust certificate</b> when Tomahawk offers it (or under <b>Settings → System integration</b>) and confirm the Windows prompt.</p>
+      <p>The certificate goes into your user's certificate store. Chrome and Edge use it at once. Tomahawk also tells Firefox to use Windows certificates; restart Firefox afterwards.</p>
+    </section>
+
+    <section class="step" id="first-site">
+      <span class="jack">04</span>
+      <h2>Your first site</h2>
+      <ol class="do">
+        <li>Make a folder in <code>C:\Tomahawk\www</code>, say <code>shop</code>, and put your project in it. Or click <b>New site</b> on the Sites page, which can also clone a Git repository for you.</li>
+        <li>Open <code>https://shop.test</code>. Tomahawk finds the folder to serve (<code>public</code>, <code>web</code>, <code>public_html</code>…) and sends unknown paths to <code>index.php</code> for Laravel, WordPress, Symfony and Craft.</li>
+        <li>Use the site's ⚙ button to pick its PHP version, set the web root yourself, or allow a folder the default deny list blocks.</li>
+      </ol>
+      <p>Projects written for Apache bring their <code>.htaccess</code> files with them: rewrites, headers, deny rules and PHP settings are translated for Nginx. The site's logs button shows its PHP errors, server errors and requests.</p>
+      <figure class="plate">
+        <a href="img/sites.webp" class="zoom"><img src="img/sites.webp" width="1920" height="1200" loading="lazy" alt="The Sites page listing five sites with their PHP versions, HTTPS switches and Git status."></a>
+        <figcaption><b>Sites page.</b> Each row has the address, PHP version, HTTPS switch, Git status and buttons for logs, folder, terminal and settings.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="names">
+      <span class="jack">05</span>
+      <h2>Stop the hosts-file prompts</h2>
+      <p>By default, each new site name is added to the Windows hosts file, which needs an administrator prompt. In <b>Settings → System integration</b>, <b>Stop the prompts</b> switches Tomahawk to answering <code>.test</code> lookups itself. That takes one more prompt, and after it new sites work without any. <b>Use hosts file</b> switches back.</p>
+    </section>
+
+    <section class="step" id="database">
+      <span class="jack">06</span>
+      <h2>Connect to a database</h2>
+      <div class="table-scroll">
+      <table class="spec wide">
+        <caption>Default connection details</caption>
+        <thead><tr><th scope="col">Engine</th><th scope="col">Host</th><th scope="col">Port</th><th scope="col">User</th><th scope="col">Password</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PostgreSQL</th><td class="mono">127.0.0.1</td><td class="mono">5432</td><td><code>postgres</code></td><td>none</td></tr>
+          <tr><th scope="row">MariaDB</th><td class="mono">127.0.0.1</td><td class="mono">3306</td><td><code>root</code></td><td>none</td></tr>
+          <tr><th scope="row">MySQL</th><td class="mono">127.0.0.1</td><td class="mono">3307</td><td><code>root</code></td><td>none</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Better: open a site's ⚙ settings and choose <b>Create database</b>. Tomahawk creates a database and a user named after the site, stores the password in Windows Credential Manager, and shows a PDO connection string you can copy into the site's config.</p>
+      <div class="note"><span class="label">Note</span><p>The databases listen on <code>127.0.0.1</code> only. These defaults are for development and must never be used on a server.</p></div>
+    </section>
+
+    <section class="step" id="terminal">
+      <span class="jack">07</span>
+      <h2>Command line</h2>
+      <p>The terminal button on a site opens a terminal in its folder with that site's PHP, Composer, Node.js and Git first on the PATH, so <code>composer install</code> and <code>npm run build</code> use the right versions. To have <code>php</code>, <code>composer</code>, <code>node</code> and <code>npm</code> in every terminal, turn on <b>Add tools to PATH</b> in Settings and reopen your terminals.</p>
+    </section>
+
+    <section class="step" id="share">
+      <span class="jack">08</span>
+      <h2>Share a site</h2>
+      <p>Install the <a href="https://tailscale.com/download/windows">Tailscale app</a> and sign in. Then in a site's ⚙ settings, <b>Share with Tailscale</b> has three choices:</p>
+      <ul class="plain">
+        <li><b>Off</b>: only this PC can open the site.</li>
+        <li><b>My tailnet</b>: your other devices open it at your PC's Tailscale name over HTTPS.</li>
+        <li><b>Public</b>: anyone with the link can open it, through Tailscale Funnel. New public addresses can take up to ten minutes to start working.</li>
+      </ul>
+      <p>The first time, Tailscale may ask you to turn on HTTPS certificates (and Funnel, for public links) for your tailnet. Tomahawk shows the link; approve it and click <b>Try again</b>. Apps that store their own address, such as WordPress's site URL or Laravel's <code>APP_URL</code>, may send visitors back to the <code>.test</code> name.</p>
+    </section>
+
+    <section class="step" id="extras">
+      <span class="jack">09</span>
+      <h2>Bots and Minecraft</h2>
+      <p><b>TomaCord</b> runs Discord bots on Tomahawk's Node.js. Create one from a template with a <code>/ping</code> command, or import a folder, a Git repository or a <code>.tomacord</code> file. Paste the bot's token from the Discord Developer Portal and press Start.</p>
+      <p><b>TomaCraft</b> runs Minecraft servers. Turn it on under <b>Components → Extras</b>, then click <b>New server</b>, pick the type and Minecraft version, and accept the Minecraft EULA. Tomahawk downloads the right Java the first time. Windows asks once whether Java may accept connections; allow it on private networks so people on your network can join.</p>
+    </section>
+
+    <section class="step" id="layout">
+      <span class="jack">10</span>
+      <h2>Where things live</h2>
+<pre class="tree">C:\Tomahawk
+├─ bin\<span>&lt;component&gt;\&lt;version&gt;\</span>    downloaded components
+├─ bots\<span>&lt;name&gt;\</span>                 TomaCord bots
+├─ data\<span>&lt;engine&gt;\&lt;major&gt;\</span>        database data
+├─ etc\nginx\                  generated Nginx config
+├─ etc\php\<span>&lt;version&gt;\</span>php.ini     yours to edit
+├─ logs\                       service and site logs
+├─ minecraft\<span>&lt;server&gt;\</span>          TomaCraft servers
+├─ minecraft-backups\<span>&lt;server&gt;\</span>  their backups
+├─ www\                        your sites
+└─ tomahawk.json               settings</pre>
+      <p>To hand-tune one site's Nginx config, add the line <code># tomahawk:keep</code> to its file in <code>etc\nginx\sites\</code> and Tomahawk will leave it alone.</p>
+    </section>
+
+    <section class="step" id="updates">
+      <span class="jack">11</span>
+      <h2>Updates and help</h2>
+      <p>Tomahawk checks for a new version when it starts and installs it; you can also check from <b>Settings → Updates</b>. Updates are signed, and your sites and databases keep running while Tomahawk reopens.</p>
+      <p>Found a bug? <a href="https://github.com/databasedevil/tomahawk-releases/issues">Open an issue on GitHub</a> with what you did, what happened, and anything useful from the Logs page. For anything else, write to <a href="mailto:hello@moonreckon.com">hello@moonreckon.com</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1b19"/><path d="M9 25 L20 9" stroke="#e9e4d8" stroke-width="2.4" stroke-linecap="round"/><path d="M17 7 C21 6 25 8 26 12 C23 12.5 20.5 12 18.5 10.5 Z" fill="#ff6a3d"/></svg>
+      Tomahawk
+    </a>
+    <div>
+      <p>Tomahawk is made by DigitalSerpent, built with Claude by Anthropic. Free and open source: <a href="https://github.com/databasedevil/tomahawk">source code on GitHub</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

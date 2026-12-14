@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomahawk: a local web server stack for Windows</title>
+<meta name="description" content="Nginx, PHP and PostgreSQL on your Windows PC, with MariaDB and MySQL when you need them. Every folder in C:\Tomahawk\www is served at https://folder.test. Free and open source, from DigitalSerpent.">
+<meta name="theme-color" content="#f2eee5">
+<meta property="og:title" content="Tomahawk: a local web server stack for Windows">
+<meta property="og:description" content="Nginx, PHP and PostgreSQL on your Windows PC. Every folder is a site at https://folder.test.">
+<meta property="og:image" content="https://databasedevil.github.io/tomahawk-releases/img/dashboard.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Tomahawk home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1b19"/><path d="M9 25 L20 9" stroke="#e9e4d8" stroke-width="2.4" stroke-linecap="round"/><path d="M17 7 C21 6 25 8 26 12 C23 12.5 20.5 12 18.5 10.5 Z" fill="#ff6a3d"/></svg>
+      Tomahawk
+    </a>
+    <nav aria-label="Site">
+      <a href="#download">Download</a>
+      <a href="guide.html">Guide</a>
+      <a href="https://github.com/databasedevil/tomahawk">Source</a>
+      <a href="#help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div class="nameplate">
+        <p class="kicker">Local web server stack · Windows 10 and 11 · by DigitalSerpent</p>
+        <h1 class="word" id="title">Tomahawk</h1>
+      </div>
+      <div>
+        <p class="lead">Nginx, PHP and PostgreSQL on your Windows PC, with MariaDB and MySQL for the projects that still need them. Make a folder in <span class="mono">C:\Tomahawk\www</span> and it's served at <span class="mono">https://folder.test</span>, with pretty links and a certificate your browser trusts.</p>
+
+        <div class="get" id="download">
+          <a class="btn-dl" id="dl" href="https://github.com/databasedevil/tomahawk-releases/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16"/></svg>
+            <span id="dl-label">Download for Windows</span>
+          </a>
+          <p class="dl-meta" id="dl-meta" aria-live="polite">64-bit installer from GitHub releases</p>
+          <p class="also">Free and open source. Installs for your Windows user, without administrator rights, and keeps itself up to date. New here? Read the <a href="guide.html">getting-started guide</a>.</p>
+        </div>
+      </div>
+
+      <div class="panel" aria-labelledby="panel-title">
+        <div class="panel-head"><span id="panel-title">Ports in use</span><span>127.0.0.1</span></div>
+        <ol>
+          <li><a class="port" href="#sites"><span class="sock"></span><span class="num">80 · 443</span><span class="what">Nginx<small>one server block per site</small></span><span class="led" title="On by default"></span></a></li>
+          <li><a class="port" href="#php"><span class="sock"></span><span class="num">9100+</span><span class="what">PHP workers<small>a pool per PHP version</small></span><span class="led" title="On by default"></span></a></li>
+          <li><a class="port" href="#databases"><span class="sock"></span><span class="num">5432</span><span class="what">PostgreSQL<small>the default database</small></span><span class="led" title="On by default"></span></a></li>
+          <li><a class="port" href="#databases"><span class="sock"></span><span class="num">3306</span><span class="what">MariaDB<small>for older projects</small></span><span class="led off" title="Off until you turn it on"></span></a></li>
+          <li><a class="port" href="#databases"><span class="sock"></span><span class="num">3307</span><span class="what">MySQL<small>when it has to be MySQL</small></span><span class="led off" title="Off until you turn it on"></span></a></li>
+          <li><a class="port" href="#names"><span class="sock"></span><span class="num">53</span><span class="what">Name server<small>answers for .test</small></span><span class="led off" title="Off until you turn it on"></span></a></li>
+          <li><a class="port" href="#sharing"><span class="sock"></span><span class="num">18443+</span><span class="what">Tailscale shares<small>your tailnet or the internet</small></span><span class="led off" title="Off until you share a site"></span></a></li>
+          <li><a class="port" href="#tomacraft"><span class="sock"></span><span class="num">25565</span><span class="what">TomaCraft<small>Minecraft servers</small></span><span class="led off" title="Off until you turn it on"></span></a></li>
+        </ol>
+        <p class="panel-foot">Green: on after setup. Grey: off until you switch it on.</p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="plate plate-wide">
+    <div class="wrap">
+      <a href="img/dashboard.webp" class="zoom"><img src="img/dashboard.webp" width="1920" height="1200" alt="Tomahawk's dashboard: Nginx, two PHP versions, PostgreSQL and MariaDB as cards showing version, port, CPU, RAM and process count, with disk use for sites, databases and components below."></a>
+      <figcaption><b>Plate 1.</b> The dashboard. Each service shows its version and port, the CPU and memory it's using, and how much disk your sites and databases take.</figcaption>
+    </div>
+  </figure>
+
+  <section class="sec" id="sites" aria-labelledby="h-sites">
+    <div class="wrap">
+      <div class="head"><span class="jack live">80 · 443</span><h2 id="h-sites">A folder is a site</h2></div>
+      <div class="body">
+        <p>Tomahawk watches <code>C:\Tomahawk\www</code>. Each folder in it gets its own Nginx server block, a <code>.test</code> name and a certificate signed by a certificate authority created on your machine. Tomahawk finds the folder to serve and tells which framework it is.</p>
+        <div class="listing" role="table" aria-label="Example folders and their addresses">
+          <div role="row"><span class="path" role="cell">C:\Tomahawk\www\shop\public</span><span class="arrow" aria-hidden="true">→</span><span class="addr" role="cell">https://shop.test</span><span class="kind" role="cell">Laravel · PHP 8.4</span></div>
+          <div role="row"><span class="path" role="cell">C:\Tomahawk\www\blog</span><span class="arrow" aria-hidden="true">→</span><span class="addr" role="cell">https://blog.test</span><span class="kind" role="cell">WordPress · PHP 8.4</span></div>
+          <div role="row"><span class="path" role="cell">C:\Tomahawk\www\legacy</span><span class="arrow" aria-hidden="true">→</span><span class="addr" role="cell">https://legacy.test</span><span class="kind" role="cell">PHP 8.2</span></div>
+          <div role="row"><span class="path" role="cell">C:\Tomahawk\www\docs</span><span class="arrow" aria-hidden="true">→</span><span class="addr" role="cell">https://docs.test</span><span class="kind" role="cell">static</span></div>
+        </div>
+        <dl class="handles">
+          <dt>Pretty links</dt><dd>Laravel, WordPress, Symfony and Craft send unknown paths to <code>index.php</code>. Static sites serve <code>/about</code> from <code>about.html</code>.</dd>
+          <dt>.htaccess</dt><dd>Rewrite rules, headers, deny rules and <code>php_value</code> settings are translated for Nginx, so projects written for Apache keep working. A site that sets PHP options gets its own PHP workers, so the options never reach other sites.</dd>
+          <dt>Deny list</dt><dd>Folders like <code>data</code>, <code>config</code>, <code>vendor</code> and <code>logs</code>, and scripts named <code>_something.php</code>, return 404 until you allow them for a site.</dd>
+          <dt>Per site</dt><dd>PHP version, web root folder, HTTPS on or off, and parking: a parked site shows a placeholder and runs no code. Each site keeps its own PHP error, server error and request logs.</dd>
+          <dt>Git</dt><dd>Clone a repository as a new site. Pull, fetch and switch branches for one site, or pull every site at once.</dd>
+        </dl>
+        <figure class="plate" style="margin-top:2rem">
+          <a href="img/sites.webp" class="zoom"><img src="img/sites.webp" width="1920" height="1200" loading="lazy" alt="The Sites page: five sites with framework, HTTPS and Tailnet tags, PHP version menus, HTTPS switches and Git branch status, with Pull, open-folder and terminal buttons."></a>
+          <figcaption><b>Plate 2.</b> Sites. A badge counts today's PHP errors; the Tailnet tag means the site is shared through Tailscale.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="php" aria-labelledby="h-php">
+    <div class="wrap">
+      <div class="head"><span class="jack live">9100+</span><h2 id="h-php">More than one PHP</h2></div>
+      <div class="body">
+        <p>Install PHP 8.2 next to 8.4 and pick one per site. Each version has its own <code>php.ini</code> with the common extensions on, and Tomahawk never overwrites it. PHP runs as a pool of <code>php-cgi</code> workers that Tomahawk restarts if one stops.</p>
+        <p><b>Open terminal</b> on any site gives you a terminal with that site's PHP, Composer, Node.js and Git first on the PATH. You can also add <code>php</code>, <code>composer</code>, <code>node</code> and <code>npm</code> to your user PATH, using your default versions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="databases" aria-labelledby="h-db">
+    <div class="wrap">
+      <div class="head"><span class="jack live">5432</span><h2 id="h-db">PostgreSQL first</h2></div>
+      <div class="body">
+        <p>PostgreSQL is the default. MariaDB and MySQL are there for projects that need them and stay off until you turn them on. Each major version keeps its own data folder, so a new major version starts fresh and the old data stays where it was.</p>
+        <div class="table-scroll">
+        <table class="spec wide">
+          <caption>Default connection details</caption>
+          <thead><tr><th scope="col">Engine</th><th scope="col">Host</th><th scope="col">Port</th><th scope="col">User</th><th scope="col">Password</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PostgreSQL</th><td class="mono">127.0.0.1</td><td class="mono">5432</td><td><code>postgres</code></td><td>none</td></tr>
+            <tr><th scope="row">MariaDB</th><td class="mono">127.0.0.1</td><td class="mono">3306</td><td><code>root</code></td><td>none</td></tr>
+            <tr><th scope="row">MySQL</th><td class="mono">127.0.0.1</td><td class="mono">3307</td><td><code>root</code></td><td>none</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>For anything you care about, give the site its own database from its settings: Tomahawk creates a database and user named after the site and keeps the password in Windows Credential Manager. Adminer works with all three engines and phpMyAdmin with MariaDB and MySQL; both are off until you want them.</p>
+        <div class="note"><span class="label">Note</span><p>Everything listens on <code>127.0.0.1</code> only. The defaults above are for development on your own PC and must never be used on a server.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="names" aria-labelledby="h-names">
+    <div class="wrap">
+      <div class="head"><span class="jack">53</span><h2 id="h-names">Names and certificates</h2></div>
+      <div class="body">
+        <div class="split">
+          <div>
+            <h3 style="margin-top:0">Trusted HTTPS</h3>
+            <p>Trusting Tomahawk's certificate authority takes one Windows confirmation. It goes into your user certificate store, not the machine's. Chrome and Edge use it straight away, and Tomahawk sets Firefox to use it too.</p>
+          </div>
+          <div>
+            <h3 style="margin-top:0">Site names without prompts</h3>
+            <p>By default, new site names go into the Windows hosts file, which takes an administrator prompt each time. One more prompt switches Tomahawk to answering <code>.test</code> lookups itself, and after that new sites work without any prompts. Other names aren't affected.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="components" aria-labelledby="h-comp">
+    <div class="wrap">
+      <div class="head"><span class="jack">Catalog</span><h2 id="h-comp">Downloaded when you ask</h2></div>
+      <div class="body">
+        <p>Tomahawk doesn't bundle the software it runs. <b>Install recommended stack</b> fetches Nginx, PHP, PostgreSQL, Node.js and Composer from each project's own site. Add other components, or extra versions, from the Components page.</p>
+        <div class="table-scroll">
+        <table class="spec">
+          <caption>Where each component comes from</caption>
+          <thead><tr><th scope="col">Component</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nginx</th><td>nginx.org</td></tr>
+            <tr><th scope="row">PHP</th><td>windows.php.net (non-thread-safe x64 builds, checksums checked)</td></tr>
+            <tr><th scope="row">PostgreSQL</th><td>EDB's Windows binaries</td></tr>
+            <tr><th scope="row">MariaDB</th><td>mariadb.org</td></tr>
+            <tr><th scope="row">MySQL</th><td>mysql.com</td></tr>
+            <tr><th scope="row">Node.js</th><td>nodejs.org</td></tr>
+            <tr><th scope="row">Composer</th><td>getcomposer.org</td></tr>
+            <tr><th scope="row">Git</th><td>Git for Windows (MinGit), used only if Git isn't already installed</td></tr>
+            <tr><th scope="row">Adminer · phpMyAdmin</th><td>their official releases</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Teams can point any component at their own mirror with an in-house catalog file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sharing" aria-labelledby="h-share">
+    <div class="wrap">
+      <div class="head"><span class="jack">18443+</span><h2 id="h-share">Open a site from your phone</h2></div>
+      <div class="body">
+        <div class="split">
+          <div>
+            <p>If the Tailscale app is on your PC, any site can be shared from its settings:</p>
+            <ul class="plain">
+              <li><b>My tailnet</b>: the site opens at your PC's Tailscale name, over HTTPS, on any device signed in to your tailnet. PHP sees who's visiting.</li>
+              <li><b>Public</b>: the same address on the internet, through Tailscale Funnel. Up to three sites can be public at once.</li>
+            </ul>
+            <p>Tomahawk only adds and removes its own Tailscale settings, so anything else you've shared with Tailscale stays as it is.</p>
+          </div>
+          <figure class="plate">
+            <a href="img/share.webp" class="zoom"><img src="img/share.webp" width="720" height="440" loading="lazy" alt="Site settings: a Share with Tailscale switch set to My tailnet showing the address https://den-pc.tail1234.ts.net/ with Copy and Open buttons, above the site's database details."></a>
+            <figcaption><b>Plate 3.</b> Sharing a site with your tailnet, from its settings.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="extras" aria-labelledby="h-extras">
+    <div class="wrap">
+      <div class="head"><span class="jack">Extras</span><h2 id="h-extras">Bots and game servers</h2></div>
+      <div class="body pair">
+        <div id="tomacord">
+          <h3 style="margin-top:0">TomaCord · Discord bots</h3>
+          <p>Build a Discord bot from commands, actions and events without writing code, or write JavaScript for the parts that need it. Node.js bots you already have run too, from a folder or a Git repository. Tomahawk checks tokens with Discord and keeps them in Windows Credential Manager.</p>
+          <figure class="plate">
+            <a href="img/tomacord.webp" class="zoom"><img src="img/tomacord.webp" width="1920" height="1200" loading="lazy" alt="TomaCord editing the /ping command of a bot named Helper: a Reply action with the message Pong."></a>
+            <figcaption><b>Plate 4.</b> A slash command built from actions.</figcaption>
+          </figure>
+        </div>
+        <div id="tomacraft">
+          <h3 style="margin-top:0">TomaCraft · Minecraft servers</h3>
+          <p>Turn it on under Components. Create Vanilla, Paper, Purpur, Fabric, Forge, NeoForge or Bedrock servers, or bring in a server folder, a Modrinth modpack or a CurseForge server pack. Tomahawk downloads the Java each version needs, gives you the console, backs up the world while the server runs, installs plugins and mods from Modrinth, and can relay chat to Discord through a TomaCord bot.</p>
+          <figure class="plate">
+            <a href="img/tomacraft-console.webp" class="zoom"><img src="img/tomacraft-console.webp" width="1920" height="1200" loading="lazy" alt="TomaCraft showing a Paper server named Survival: running, two of twenty players online, with its console log of joins, chat and an advancement."></a>
+            <figcaption><b>Plate 5.</b> A running Paper server and its console.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install-notes" aria-labelledby="h-before">
+    <div class="wrap">
+      <div class="head"><span class="jack">Setup</span><h2 id="h-before">Before you install</h2></div>
+      <div class="body">
+        <ul class="plain">
+          <li>Tomahawk runs on Windows 10 and 11, 64-bit. If the WebView2 runtime is missing, the installer downloads it.</li>
+          <li>The installer isn't code-signed yet, so Windows SmartScreen may say it protected your PC. Choose <b>More info</b>, then <b>Run anyway</b>. Some browsers warn about the download for the same reason.</li>
+          <li>Updates are signed, and Tomahawk checks for them when it starts. Your sites and databases keep running while it updates.</li>
+          <li>Nginx, PHP, the databases and the other components belong to their own projects. Tomahawk downloads them from each project's site, under that project's own license.</li>
+        </ul>
+        <p><a href="guide.html">Read the getting-started guide</a> for installing, your first site and connecting to a database.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="help" aria-labelledby="h-help">
+    <div class="wrap">
+      <div class="head"><span class="jack">Contact</span><h2 id="h-help">Help and bug reports</h2></div>
+      <div class="body contact">
+        <div>
+          <h3>Something broken?</h3>
+          <p><a href="https://github.com/databasedevil/tomahawk-releases/issues">Open an issue on GitHub</a>. Say what you did and what happened, and paste anything relevant from the Logs page in Tomahawk.</p>
+        </div>
+        <div>
+          <h3>Anything else</h3>
+          <p>Write to <a href="mailto:hello@moonreckon.com">hello@moonreckon.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1c1b19"/><path d="M9 25 L20 9" stroke="#e9e4d8" stroke-width="2.4" stroke-linecap="round"/><path d="M17 7 C21 6 25 8 26 12 C23 12.5 20.5 12 18.5 10.5 Z" fill="#ff6a3d"/></svg>
+      Tomahawk
+    </a>
+    <div>
+      <p>Tomahawk is made by DigitalSerpent, built with Claude by Anthropic. It's free and open source: <a href="https://github.com/databasedevil/tomahawk">source code on GitHub</a>, <a href="https://github.com/databasedevil/tomahawk-releases/releases">all releases</a>.</p>
+      <p>Nginx, PHP, PostgreSQL, MariaDB, MySQL, Node.js, Composer, Git, Adminer and phpMyAdmin are separate projects. Minecraft, Discord and Tailscale belong to their owners, and Tomahawk isn't affiliated with any of them. Set in Archivo and IBM Plex, under the SIL Open Font License.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
